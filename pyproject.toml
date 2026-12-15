@@ -42,6 +42,7 @@ dependencies = [
 
 [project.urls]
 Homepage = "https://github.com/PhylaTech/dash-upset"
+Documentation = "https://dash-upset.phylatech.com"
 Repository = "https://github.com/PhylaTech/dash-upset"
 Issues = "https://github.com/PhylaTech/dash-upset/issues"
 

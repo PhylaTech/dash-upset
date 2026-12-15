@@ -12,6 +12,11 @@
   },
   // `wrangler preview` refuses to start without this block. It may stay empty.
   "previews": {},
+  // The docs' public address. Wrangler attaches the custom domain (and its DNS
+  // record in the phylatech.com zone) on the production deploy.
+  "routes": [
+    { "pattern": "dash-upset.phylatech.com", "custom_domain": true }
+  ],
   "workers_dev": true,
   "preview_urls": true
 }
