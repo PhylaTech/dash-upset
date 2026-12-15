@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Serves the static docs/ site from a Cloudflare Worker in the Phyla Tech account
+  // (free plan, static assets only, no Worker code). Cloudflare Workers Builds deploys
+  // main with `npx wrangler deploy` and gives every other branch a preview with
+  // `npx wrangler preview`.
+  "name": "dash-upset-docs",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./docs",
+    "not_found_handling": "404-page"
+  },
+  // `wrangler preview` refuses to start without this block. It may stay empty.
+  "previews": {},
+  "workers_dev": true,
+  "preview_urls": true
+}
