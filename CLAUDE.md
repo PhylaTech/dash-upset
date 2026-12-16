@@ -10,13 +10,16 @@ designing a new feature.
 ## What this is
 
 `dash-upset` is a library for interactive **UpSet plots** (https://upset.app)
-in Plotly Dash. It is a new **PhylaTech** project
-(https://github.com/PhylaTech), a sibling of `dash-seqviz` (`../dash-seqviz`),
-which is the template for the overall project shape. PhylaTech is the
-organization that the Full Spectrum Analytics (FSA) tools, including
-dash-seqviz, are being migrated to.
+in Plotly Dash, maintained by **PhylaTech** (https://github.com/PhylaTech).
+This repository stands on its own: docs, code comments, and examples here
+should not reference other repositories or their sites.
 
-## Current status (as of 2026-07-20): M1+M2+M4 shipped, M3 mostly done
+## Current status (as of 2026-12-16): M1+M2+M4 shipped, M3 mostly done
+
+- `v0.1.0` is published on PyPI. Release PR #22 (`0.1.1`) is open and is
+  merged when the user decides to publish.
+- The conda-forge recipe is submitted as conda-forge/staged-recipes#34277 and
+  awaits review (see [STAGED_RECIPES.md](./STAGED_RECIPES.md)).
 
 **Engine: Option B, Plotly-native** (the figure is pure Python, `go.Bar` +
 `go.Scatter` composed via subplots), **plus a minimal compiled React shim for
@@ -59,12 +62,11 @@ UpSet.js stays off the table (AGPLv3).
 Remaining roadmap items: M3 leftovers (vertical orientation, auto text
 descriptions/accessibility), the deviation/attribute multi-panel grid, a
 drill-into-members element table + cross-filter example (original M2 scope),
-and an explorer theme toggle in the docs. Release PR #1 (v0.1.0) stays open
-until the user decides to publish.
+and an explorer theme toggle in the docs.
 
 ## Working conventions
 
-- **Environment: pixi** (not mamba, which is what dash-seqviz uses).
+- **Environment: pixi**.
   Dependencies come from **conda-forge**, the preferred channel. Tasks:
   - `pixi install` -- create or update the environment (installs the package
     editable, so `import dash_upset` resolves to the working tree)
@@ -105,13 +107,8 @@ until the user decides to publish.
 
 ## Related
 
-- Sibling and template project: `../dash-seqviz` (a Dash component wrapping the
-  MIT `seqviz` npm library; it uses mamba and `setup.py`, whereas dash-upset
-  uses pixi and `pyproject.toml`).
 - Prior art: `upsetplot` (BSD, matplotlib) for the data-input conventions;
   UpSet 2.0 (`visdesignlab/upset2`, BSD-3) as the license-clean React engine
   candidate if Option C is ever triggered (ROADMAP M0 addendum); and UpSet.js
   (AGPL) as the implementation we are explicitly NOT wrapping.
-- GitHub remote: `https://github.com/PhylaTech/dash-upset` (created private;
-  flip visibility when ready to publish). The local repo lives at
-  `/Users/evan/fsa/dash-upset` on branch `main`.
+- GitHub remote: `https://github.com/PhylaTech/dash-upset`.

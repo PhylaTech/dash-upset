@@ -1,9 +1,9 @@
 # dash-upset -- Roadmap
 
 This is the working plan for `dash-upset`. It is meant to be reviewed and
-revised together before implementation starts. It follows the same house style
-as the `dash-seqviz` specs: **Problem, Users, Scope, Data model, Interaction,
-Milestones, Non-goals, Open questions.**
+revised together before implementation starts. It is organized as **Problem,
+Users, Scope, Data model, Interaction, Milestones, Non-goals, Open
+questions.**
 
 The **rendering engine** decision
 ([Milestone 0](#milestone-0-decide-the-rendering-engine-decided-option-b)) was
@@ -34,7 +34,7 @@ normal Dash programming model.
 
 ## Users
 
-Mirrors the `dash-seqviz` academic + industrial split:
+Two audiences, academic and industrial:
 
 - **Bioinformatics / genomics** -- differentially expressed genes across
   conditions, variants across callers, peaks across samples. This is UpSet's
@@ -78,8 +78,8 @@ Two usage modes to support:
 - **Auto-generated text descriptions** (short alt-text + a structured long
   description), following the 2025 EuroVis accessibility work. Nearly free in
   Python and offered by no other Python library.
-- **Theming**: honor Plotly templates and a light/dark story consistent with
-  the `dash-seqviz` look; configurable colors.
+- **Theming**: honor Plotly templates and a consistent light/dark story;
+  configurable colors.
 - Familiar **data-input helpers** modeled on `upsetplot`
   (`from_memberships`, `from_contents`, `from_indicators`), plus a counts-only
   `from_counts` (our addition; prior art is UpSetR's `fromExpression`).
@@ -90,14 +90,14 @@ Two usage modes to support:
   plots, saved queries, bookmarking). These are tracked as later milestones.
 - Venn / Euler / Karnaugh rendering (UpSet.js does these; not our v1 goal).
 - Any server, database, or persistence layer. `dash-upset` is a client-side
-  component library, like `dash-seqviz`.
+  component library.
 
 ---
 
 ## Milestone 0: decide the rendering engine (DECIDED: Option B)
 
-`dash-seqviz` wraps the MIT-licensed `seqviz` npm package. That playbook does
-**not** transfer directly, because the mature JS UpSet library is not
+Wrapping an existing MIT-licensed npm package is the usual playbook for a Dash
+component. It does **not** transfer directly here, because the mature JS UpSet library is not
 permissively licensed. We must pick a foundation before writing component code.
 
 ### The licensing finding
@@ -121,20 +121,20 @@ permissively licensed. We must pick a foundation before writing component code.
 
 | | A. Wrap UpSet.js | B. Plotly-native (recommended) | C. Custom React component |
 |---|---|---|---|
-| **How** | Dash component boilerplate wrapping `@upsetjs/react`, like dash-seqviz wraps seqviz | Pure Python: compose `go.Bar` + `go.Scatter` matrix into a figure, packaged as a Dash All-in-One (AIO) component | Dash component boilerplate wrapping our own React/SVG UpSet renderer |
+| **How** | Dash component boilerplate wrapping `@upsetjs/react` | Pure Python: compose `go.Bar` + `go.Scatter` matrix into a figure, packaged as a Dash All-in-One (AIO) component | Dash component boilerplate wrapping our own React/SVG UpSet renderer |
 | **License** | ❌ AGPLv3 / commercial | ✅ MIT-clean | ✅ MIT-clean |
 | **Interactivity** | Best-in-class, built in | Good: Plotly hover + `clickData`/`selectedData` + Dash callbacks; clientside highlight | Best-in-class, but we build it |
 | **Effort** | Low code, but licensing blocks it | Low-to-moderate, pure Python | High: reimplement UpSet rendering + interactions |
-| **Toolchain** | npm + webpack + babel (like dash-seqviz) | Python only (no JS build) | npm + webpack + babel |
+| **Toolchain** | npm + webpack + babel | Python only (no JS build) | npm + webpack + babel |
 | **Maintainability** | Tied to an AGPL upstream that last released in 2022 | Owned by us, Python team can maintain | Owned by us, needs JS expertise |
-| **Matches "like dash-seqviz"** | Yes (structurally) | No (no JS wrapper), but same project shape: pip/conda-installable, release-please, docs site | Yes (structurally) |
+| **Project shape** | Standard Dash component (JS wrapper) | No JS wrapper; pip/conda-installable, release-please, docs site | Standard Dash component (JS wrapper) |
 
 ### Recommendation: Option B (Plotly-native, packaged as an AIO component)
 
 Rationale, weighted toward simplicity, robustness, and long-term
 maintainability:
 
-- It is **license-clean** and can ship MIT like dash-seqviz.
+- It is **license-clean** and can ship MIT.
 - UpSet plots decompose naturally into Plotly primitives (bars + a scatter dot
   matrix on shared axes), so we are not fighting the tool.
 - **Interactivity comes for free from Dash**: `clickData` on the
@@ -144,7 +144,7 @@ maintainability:
 - **No JS build toolchain** to maintain -- a Python team owns the whole stack.
 - The [Dash All-in-One component pattern](https://dash.plotly.com/all-in-one-components)
   lets us ship `from dash_upset import UpSet` as a real, self-wiring,
-  callback-bundled component (the drop-in feel of dash-seqviz) without writing
+  callback-bundled component (a drop-in Dash component feel) without writing
   React.
 
 Keep **Option C in our back pocket**: if we later hit Plotly's interaction
@@ -285,7 +285,7 @@ Interaction model:
   for snappiness).
 
 For **Option C**, the same Python props map to a React component and selection
-flows back through `setProps`, exactly like `onSelection` in dash-seqviz.
+flows back through `setProps`, the standard Dash component pattern.
 
 ## Architecture (Option B + compiled component shim)
 
@@ -327,9 +327,8 @@ Python API stays the same.
   min/max size, min/max degree, top-N filtering; count/percentage labels;
   light/dark + Plotly templates; vertical orientation; auto text descriptions
   (short + long) and the rest of the accessibility pass. `0.3.0`.
-- **M4 -- Docs site + examples.** GitHub Pages (mirroring dash-seqviz's `docs/`
-  approach) with live examples; conda-forge feedstock; first `1.0.0` when the
-  API is stable.
+- **M4 -- Docs site + examples.** A static `docs/` site with live examples;
+  conda-forge feedstock; first `1.0.0` when the API is stable.
 - **M5 -- Advanced views (post-1.0).** Per-intersection attribute subplots
   (box/violin/strip/scatter/histogram, needing an attribute-carrying data
   model), query/highlight DSL, aggregation by degree/sets/overlaps, and
@@ -340,13 +339,11 @@ Python API stays the same.
 
 ## Testing strategy
 
-Consistent with dash-seqviz's approach and the project's engineering-excellence
-bar:
+Held to the project's engineering-excellence bar:
 
 - **Unit** -- data parsing (`from_*` round-trips, empty/edge cases), figure
   structure (correct number of traces, bar values match intersection sizes).
-- **Integration** -- Dash `dash.testing` + selenium (as in
-  `dash-seqviz/tests/`): render `usage.py`, click a bar, assert the selection
+- **Integration** -- Dash `dash.testing` + selenium: render `usage.py`, click a bar, assert the selection
   output updates.
 - **Visual** -- optional kaleido image snapshots for the static figure to catch
   layout regressions.
@@ -393,8 +390,8 @@ First-release checklist (when M1 is ready):
 4. **Orientation default** -- horizontal (publication-style) or vertical
    (scroll-friendly, matches UpSet.js)?
 5. ~~**npm publishing**~~ -- moot: only relevant to Option C, and B was chosen.
-6. **Docs domain** -- dash-seqviz uses `dash-seqviz.com`. Do we want a
-   `dash-upset.com` equivalent, or host under a shared docs domain?
+6. ~~**Docs domain**~~ -- **Decided 2026-12-15:** the docs are served at
+   https://dash-upset.phylatech.com.
 
 ## References
 

@@ -38,11 +38,14 @@ callback-friendly component.
 pip install dash-upset
 ```
 
-> **conda-forge:** A recipe has been prepared and is pending submission to
-> [conda-forge/staged-recipes](https://github.com/conda-forge/staged-recipes).
-> Once the feedstock is live, `conda install -c conda-forge dash-upset` will
-> work. Until then, install from PyPI with pip (or `pixi add --pypi dash-upset`
-> in a pixi project).
+Requires Python 3.10 or newer. Runtime dependencies are `dash`, `plotly`, and
+`narwhals`.
+
+> **conda-forge:** The recipe is submitted
+> ([conda-forge/staged-recipes#34277](https://github.com/conda-forge/staged-recipes/pull/34277))
+> and awaiting review. Once the feedstock is live,
+> `conda install -c conda-forge dash-upset` will work. Until then, install
+> from PyPI with pip (or `pixi add --pypi dash-upset` in a pixi project).
 
 ## Quick start
 
@@ -91,7 +94,17 @@ is clicked.
 ### Just the figure
 
 For notebooks, scripts, or static export, `create_upset` takes the same input
-and returns a plain `plotly.graph_objects.Figure`:
+and returns a plain `plotly.graph_objects.Figure`. Pass a dataframe directly,
+as with `UpSet`:
+
+```python
+from dash_upset import create_upset
+
+fig = create_upset(df, sets=["ResNet", "ViT", "XGBoost"])
+fig.show()
+```
+
+or pre-aggregated counts:
 
 ```python
 from dash_upset import create_upset, from_counts
@@ -123,9 +136,27 @@ from_indicators(boolean_dataframe)                  # rows = elements, columns =
 cuDF, and Modin frames (or a plain dict of boolean columns) all work, and
 `dash-upset` itself depends on none of those libraries.
 
-Sorting and display are controlled per plot, e.g.
-`UpSet(data=df, sets=[...], sort_by="degree", sort_sets_by="name", theme="dark")`;
-`create_upset` accepts the same keywords. The full argument reference lives at
+### Options
+
+`UpSet` and `create_upset` take the same keywords, for example
+`UpSet(data=df, sets=[...], sort_by="degree", sort_sets_by="name", theme="dark")`:
+
+- **Counting:** `mode="distinct"` (default, exclusive intersections),
+  `"intersect"`, or `"union"`.
+- **Sorting:** `sort_by` (`"cardinality"`, `"degree"`, `"input"`) and
+  `sort_sets_by` (`"cardinality"`, `"name"`, `"input"`); prefix with `-` to
+  reverse.
+- **Filtering:** `min_subset_size`, `max_subset_size`, `min_degree`,
+  `max_degree`, `max_subsets`, `show_empty`.
+- **Labels:** `show_counts`, `show_percentages`, `title`, axis titles, and a
+  screen-reader `description` (generated automatically when omitted).
+- **Look:** `theme` (`"light"`, `"dark"`, `"auto"`, plus colorblind-safe
+  `okabe-ito`, `colorbrewer`, and `tol` variants), `color`, `orientation`
+  (`"horizontal"` or `"vertical"`), `width`, `height`, `template`.
+- **Selection (UpSet only):** `highlight_selection` and `selection_color`
+  control how a clicked intersection or set is highlighted.
+
+The full argument reference lives at
 https://dash-upset.phylatech.com/reference.
 
 ## Contributing

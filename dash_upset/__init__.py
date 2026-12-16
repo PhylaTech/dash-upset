@@ -6,8 +6,8 @@ down past three or four sets. See https://upset.app for the technique and
 
 Two entry points, mirroring the Plotly/Dash split:
 
-- ``UpSet`` -- a self-wiring Dash component (PascalCase, like ``dcc.Graph`` /
-  ``SeqViz``) that goes in a layout and exposes click selection to callbacks::
+- ``UpSet`` -- a self-wiring Dash component (PascalCase, like ``dcc.Graph``) that
+  goes in a layout and exposes click selection to callbacks::
 
       from dash import Dash
       from dash_upset import UpSet

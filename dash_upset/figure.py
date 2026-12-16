@@ -99,10 +99,10 @@ def _percent(part: float, total: float) -> str:
 def _resolve_theme(theme: str) -> dict:
     """Resolve a ``theme`` name to a chrome dict + colorway.
 
-    Mirrors the dash-seqviz theme vocabulary: ``"light"`` (default),
-    ``"dark"``, ``"auto"``, and CVD-safe ``"{okabe-ito,colorbrewer,tol}-{light,
-    dark}"``. A static figure cannot read the page's color scheme, so
-    ``"auto"`` resolves to ``"light"`` here; the interactive Dash component
+    Theme vocabulary: ``"light"`` (default), ``"dark"``, ``"auto"``, and
+    CVD-safe ``"{okabe-ito,colorbrewer,tol}-{light,dark}"``. A static figure
+    cannot read the page's color scheme, so ``"auto"`` resolves to
+    ``"light"`` here; the interactive Dash component
     makes it live (following ``data-mantine-color-scheme`` / the OS setting).
     """
     name = "light" if theme == "auto" else theme

@@ -1,7 +1,7 @@
 """The interactive ``UpSet`` Dash component.
 
 ``UpSet`` is the Dash-native entry point: a component you drop into a layout
-(like ``dcc.Graph`` or the sibling ``SeqViz``), not a figure. It builds the
+(like ``dcc.Graph``), not a figure. It builds the
 UpSet figure from your data via :func:`~dash_upset.figure.create_upset` and
 renders it with a compiled React component that turns clicks into two
 declared, callback-addressable properties::
