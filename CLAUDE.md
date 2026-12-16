@@ -48,8 +48,9 @@ UpSet.js stays off the table (AGPLv3).
   artifacts are committed**; regenerate with `npm install && pixi run
   build-component` only when `src/lib/` changes. Its `__version__` is bumped
   by release-please's extra-files updater (x-release-please-version marker).
-- Docs site (M4) at https://phylatech.github.io/dash-upset/ (gh-pages branch,
-  PR previews via pr-preview-action; naturalist-press design).
+- Docs site (M4) at https://dash-upset.phylatech.com (Cloudflare Worker
+  `dash-upset-docs` serving `docs/`, previews per branch via Workers Builds;
+  GitHub Pages keeps only redirects; naturalist-press design).
 - Tests: `tests/test_data.py`, `tests/test_figure.py`, `tests/test_component.py`;
   `pixi run lint` + `pixi run test` pass.
 
@@ -95,8 +96,9 @@ until the user decides to publish.
   import smoke tests).
 - `pyproject.toml` -- packaging (hatchling; both packages ship in the wheel)
   plus pixi, ruff, and pytest config.
-- `docs/` -- the GitHub Pages site (published from the `gh-pages` branch by
-  `.github/workflows/docs.yml`; PR previews via `docs-preview.yml`).
+- `docs/` -- the docs site, served by Cloudflare at https://dash-upset.phylatech.com
+  (`wrangler.jsonc`); `gh-pages` holds only redirect pages built by
+  `scripts/build_pages_redirects.py` (`.github/workflows/docs.yml`).
 - Release automation: `release-please-config.json`,
   `.release-please-manifest.json`, and `.github/workflows/`
   (`test.yml`, `publish.yml`, `release-please.yml`).

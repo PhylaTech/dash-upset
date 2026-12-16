@@ -52,7 +52,7 @@ about:
     compiled React layer ships prebuilt -- no Node toolchain required.
   license: MIT
   license_file: LICENSE
-  doc_url: https://phylatech.github.io/dash-upset/
+  doc_url: https://dash-upset.phylatech.com
   dev_url: https://github.com/PhylaTech/dash-upset
 
 extra:

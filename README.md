@@ -2,7 +2,7 @@
 
 Interactive [UpSet plots](https://upset.app) for [Plotly Dash](https://dash.plotly.com).
 
-**[Documentation and live explorer](https://phylatech.github.io/dash-upset/)**
+**[Documentation and live explorer](https://dash-upset.phylatech.com)**
 
 ## What is an UpSet plot?
 
@@ -126,7 +126,7 @@ cuDF, and Modin frames (or a plain dict of boolean columns) all work, and
 Sorting and display are controlled per plot, e.g.
 `UpSet(data=df, sets=[...], sort_by="degree", sort_sets_by="name", theme="dark")`;
 `create_upset` accepts the same keywords. The full argument reference lives at
-https://phylatech.github.io/dash-upset/reference.html.
+https://dash-upset.phylatech.com/reference.
 
 ## Contributing
 

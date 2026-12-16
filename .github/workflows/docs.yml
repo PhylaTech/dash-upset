@@ -1,31 +1,40 @@
-name: Docs
+name: Docs redirects
 
-# Publish the static docs/ site to the gh-pages branch (GitHub Pages serves
-# gh-pages). Per-PR previews live under pr-preview/ on the same branch (see
-# docs-preview.yml); clean-exclude keeps them intact when production redeploys.
+# The docs are served by Cloudflare at https://dash-upset.phylatech.com
+# (wrangler.jsonc; Cloudflare Workers Builds deploys main and previews every
+# branch). GitHub Pages keeps only redirect pages, so old
+# phylatech.github.io/dash-upset/ links, including old PR previews, forward to
+# the same page on the new site. This publishes those pages to gh-pages and
+# clears everything else there.
 
 on:
   push:
     branches: [main]
+    paths:
+      - scripts/build_pages_redirects.py
+      - .github/workflows/docs.yml
   workflow_dispatch:
 
 permissions:
   contents: write
 
-# Serialize all writes to gh-pages so production and PR-preview deploys never
-# race on the branch.
 concurrency:
   group: gh-pages
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  redirects:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Deploy docs/ to gh-pages
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Build redirect pages
+        run: python scripts/build_pages_redirects.py _pages
+      - name: Publish redirect pages to gh-pages
         uses: JamesIves/github-pages-deploy-action@v4
         with:
-          folder: docs
+          folder: _pages
           branch: gh-pages
-          clean-exclude: pr-preview/
+          clean: true

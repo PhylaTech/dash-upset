@@ -16,44 +16,31 @@ resolves to your working tree.
 
 ## Docs site and previews
 
-The documentation site is a static site in `docs/`, published by **GitHub
-Pages** from the `gh-pages` branch at https://phylatech.github.io/dash-upset/.
-Production deploys automatically: `.github/workflows/docs.yml` copies `docs/` to
-the root of `gh-pages` on every push to `main`. The example datasets and demo
-figures are generated from Python (the source of truth) and committed;
-regenerate them after changing the figure factory:
+The documentation site is a static site in `docs/`, served at
+https://dash-upset.phylatech.com by the `dash-upset-docs` Cloudflare Worker in
+the Phyla Tech account (`wrangler.jsonc`: static assets only, free plan).
+Cloudflare Workers Builds deploys `main` with `npx wrangler deploy`, so
+production updates on every merge. Nothing is started by hand. The example
+datasets and demo figures are generated from Python (the source of truth) and
+committed; regenerate them after changing the figure factory:
 
 ```bash
 pixi run python scripts/build_docs_data.py   # docs/data/examples.js
 pixi run python scripts/build_docs_demo.py   # docs/assets/demo.js
 ```
 
-### Per-PR previews (GitHub Pages)
+### Previews
 
-`.github/workflows/docs-preview.yml` deploys each PR's `docs/` to the
-`gh-pages` branch under `pr-preview/pr-<number>/` using
-[pr-preview-action](https://github.com/rossjrw/pr-preview-action) and comments
-the URL on the PR, so reviewers see the rendered docs before merging. The
-preview is removed when the PR closes. **No external accounts or secrets** are
-required; it reuses GitHub Pages, and production redeploys preserve the
-`pr-preview/` directory (`clean-exclude`). Previews are live at:
+Every other branch gets a preview build with `npx wrangler preview`, and
+Cloudflare posts the preview link as a check on the commit, so reviewers see
+the rendered docs before merging.
 
-```
-https://phylatech.github.io/dash-upset/pr-preview/pr-<number>/
-```
+### Old GitHub Pages addresses
 
-Previews only run for branches in this repository (fork PRs get a read-only
-token that cannot push to `gh-pages`).
-
-### Cloudflare Worker (moving to dash-upset.phylatech.com)
-
-`wrangler.jsonc` also serves `docs/` as static assets from the
-`dash-upset-docs` Cloudflare Worker in the Phyla Tech account (free plan, no
-Worker code). Cloudflare Workers Builds deploys `main` with
-`npx wrangler deploy` and builds a preview of every other branch with
-`npx wrangler preview`, posting the preview link on the commit. Nothing is
-started by hand. Until the custom domain is switched on, GitHub Pages stays the
-public address.
+`https://phylatech.github.io/dash-upset/` now only redirects. The `gh-pages`
+branch holds small redirect pages built by `scripts/build_pages_redirects.py`
+(`.github/workflows/docs.yml`), so old links, including old PR previews,
+forward to the same page on the new site.
 
 ## Commit messages: Conventional Commits
 
