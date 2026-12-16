@@ -17,15 +17,19 @@ from pathlib import Path
 NEW_ORIGIN = "https://dash-upset.phylatech.com"
 # GitHub Pages serves this project under /dash-upset/; old PR previews lived
 # under /dash-upset/pr-preview/pr-<n>/. Both map onto the new site's root.
-SCRIPT = """<script>
+SCRIPT = (
+    """<script>
 (function () {
   var path = location.pathname.replace(/^\\/dash-upset/, "");
   path = path.replace(/^\\/pr-preview\\/pr-\\d+/, "");
   path = path.replace(/\\.html$/, "").replace(/\\/index$/, "/");
   if (path === "") path = "/";
-  location.replace("%s" + path + location.search + location.hash);
+  location.replace(\""""
+    + NEW_ORIGIN
+    + """" + path + location.search + location.hash);
 })();
-</script>""" % NEW_ORIGIN
+</script>"""
+)
 
 TEMPLATE = """<!DOCTYPE html>
 <html lang="en">
