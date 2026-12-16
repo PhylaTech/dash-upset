@@ -45,6 +45,16 @@ https://phylatech.github.io/dash-upset/pr-preview/pr-<number>/
 Previews only run for branches in this repository (fork PRs get a read-only
 token that cannot push to `gh-pages`).
 
+### Cloudflare Worker (moving to dash-upset.phylatech.com)
+
+`wrangler.jsonc` also serves `docs/` as static assets from the
+`dash-upset-docs` Cloudflare Worker in the Phyla Tech account (free plan, no
+Worker code). Cloudflare Workers Builds deploys `main` with
+`npx wrangler deploy` and builds a preview of every other branch with
+`npx wrangler preview`, posting the preview link on the commit. Nothing is
+started by hand. Until the custom domain is switched on, GitHub Pages stays the
+public address.
+
 ## Commit messages: Conventional Commits
 
 Releases are automated with
