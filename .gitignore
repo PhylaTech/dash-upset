@@ -61,4 +61,5 @@ yarn-error.log*
 
 # Local scratch
 scratch/
+.scratch/
 *.local.py

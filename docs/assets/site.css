@@ -1,4 +1,4 @@
-/* dash-seqviz — shared site styles
+/* dash-upset docs: shared site styles
  * Used across index.html, explorer.html, reference.html.
  */
 
@@ -724,7 +724,7 @@ details.ex-section {
 
 /* ---- Inline viewers embedded in narrative ---- */
 /* Authors drop <div class="inline-viewer" data-accession="..." ...></div>
-   directly into narrative HTML. Each renders as a frozen seqviz snapshot
+   directly into narrative HTML. Each renders as a frozen snapshot
    with an optional italic caption underneath, flowing with the prose
    rather than sitting in a bordered card. The reader's eye moves from
    paragraph to viewer to paragraph without hitting a modular wall. */
@@ -748,7 +748,7 @@ details.ex-section {
 /* Inline figures embedded in narrative (images, compound structures,
    class diagrams). Two placement modes:
      (1) default: centered, its own vertical band -- for wide comparative
-         figures, pathway diagrams, and inline seqviz viewers
+         figures, pathway diagrams, and inline viewers
      (2) figure-left / figure-right: floated, prose wraps around -- for
          portrait photos and compact compound structures, to break up the
          page rhythm and remove the stacked-block feel. */

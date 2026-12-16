@@ -1,4 +1,4 @@
-"""Local demo app for manual testing (like dash-seqviz's usage.py).
+"""Local demo app for manual testing.
 
 Run with ``pixi run python usage.py`` and click around: intersection bars and
 matrix dots update ``selected_intersection``; set-size bars update

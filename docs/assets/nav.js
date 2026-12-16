@@ -1,5 +1,5 @@
 /**
- * Shared site navigation, matched to the dash-seqviz house style.
+ * Shared site navigation for the docs site.
  * Renders a sticky top bar into any element with id="site-nav-mount".
  * The active link is chosen from <body data-page="home|explorer|reference">.
  */
